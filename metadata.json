@@ -2,5 +2,5 @@
   "name": "Sonnestra Tools — Danh mục Công cụ & Mã nguồn mở",
   "description": "Trang giới thiệu các công cụ web và dự án mã nguồn mở được vận hành theo kiến trúc static data-driven từ tools.json.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
