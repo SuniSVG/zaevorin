@@ -1,0 +1,144 @@
+[
+  {
+    "id": "sonnestra",
+    "name": "Sonnestra",
+    "description": "Nền tảng công cụ web tổng hợp và không gian làm việc số tối ưu hiệu suất hằng ngày.",
+    "descriptionEn": "Unified web utility platform and digital workspace built for daily productivity.",
+    "descriptionZh": "集成化网页工具平台与高效数字工作空间，助力日常办公与开发效率。",
+    "url": "https://sonnestra.io.vn",
+    "type": "web",
+    "tags": [
+      "tool",
+      "web"
+    ],
+    "icon": "globe",
+    "featured": true
+  },
+  {
+    "id": "trafficgenx",
+    "name": "TrafficGenX",
+    "description": "Công cụ mô phỏng lưu lượng truy cập và kiểm thử khả năng chịu tải cho ứng dụng web.",
+    "descriptionEn": "Traffic simulation and load-testing utility for evaluating web application resilience.",
+    "descriptionZh": "网页流量模拟与负载测试工具，用于评估网站并发承载与稳定性。",
+    "url": "https://trafficgenx.netlify.app",
+    "type": "web",
+    "tags": [
+      "traffic",
+      "testing"
+    ],
+    "icon": "activity",
+    "featured": true
+  },
+  {
+    "id": "ai-live",
+    "name": "AI-LIVE",
+    "description": "Mã nguồn mở hỗ trợ chatbot livestream tự động đọc bình luận, tự trả lời và cấu hình tương tác kiểu VTuber.",
+    "descriptionEn": "Open-source livestream AI chatbot with auto chat-reading, auto-reply, and VTuber-style configuration.",
+    "descriptionZh": "开源直播 AI 聊天机器人，支持自动读弹幕、智能自动回复及 VTuber 虚拟形象配置。",
+    "url": "https://github.com/SuniSVG/AI-LIVE",
+    "type": "github",
+    "tags": [
+      "open-source",
+      "vtuber",
+      "chatbot",
+      "livestream"
+    ],
+    "language": "Python",
+    "featured": true
+  },
+  {
+    "id": "arena-live",
+    "name": "Arena Live",
+    "description": "Mã nguồn mở app đấu trường live tương tác TikTok: người xem thả tim, tặng quà và bình luận để chọn đội, tăng điểm và đấu trực tiếp trên màn hình livestream.",
+    "descriptionEn": "Open-source interactive TikTok Live arena app: viewers send likes, gifts and comments to pick teams, score points and battle in real time on stream.",
+    "descriptionZh": "开源 TikTok 直播互动竞技场应用：观众通过点赞、礼物和评论选择阵营、积分并实时对战。",
+    "url": "https://drive.google.com/file/d/10cypzGvEQ5lHBLMJqOqfdn0jkesX_sXj/view?usp=sharing",
+    "type": "opensource",
+    "tags": [
+      "open-source",
+      "tiktok-live",
+      "arena",
+      "interactive"
+    ],
+    "icon": "swords",
+    "language": "JavaScript",
+    "license": "Open Source",
+    "featured": true
+  },
+  {
+    "id": "comment-draw",
+    "name": "Comment Draw",
+    "description": "Mã nguồn mở app vẽ theo bình luận của người xem: mỗi comment là một lệnh vẽ, cả phòng live cùng tạo nên bức tranh trên màn hình stream.",
+    "descriptionEn": "Open-source app that draws from viewer comments: every chat message becomes a drawing command so the whole live room paints together on stream.",
+    "descriptionZh": "开源评论绘画应用：观众的每条评论都是一条绘图指令，整个直播间共同在屏幕上作画。",
+    "url": "https://drive.google.com/file/d/1yhHHpHjt-uL2fIY_JkcdS-4OfBYzvBkT/view?usp=sharing",
+    "type": "opensource",
+    "tags": [
+      "open-source",
+      "tiktok-live",
+      "drawing",
+      "comments"
+    ],
+    "icon": "pencil",
+    "language": "JavaScript",
+    "license": "Open Source",
+    "featured": false
+  },
+  {
+    "id": "online-watch-party",
+    "name": "Đi Chùa Online",
+    "description": "Mã nguồn mở app “đi chùa online” cho TikTok Live: người xem bình luận hoặc thả tim để thắp hương, cầu an, rung chuông và lên lễ ngay trên màn hình livestream.",
+    "descriptionEn": "Open-source “online temple visit” app for TikTok Live: viewers comment or send likes to light incense, make wishes and ring the bell on stream.",
+    "descriptionZh": "开源 TikTok 直播“线上拜庙”应用：观众通过评论或点赞在直播画面中上香、祈福、敲钟。",
+    "url": "https://drive.google.com/file/d/1c0cMguJaF_0bMHFf2DlpoqaJU-LRKSJ4/view?usp=sharing",
+    "type": "opensource",
+    "tags": [
+      "open-source",
+      "tiktok-live",
+      "virtual-temple",
+      "interactive"
+    ],
+    "icon": "landmark",
+    "language": "JavaScript",
+    "license": "Open Source",
+    "featured": false
+  },
+  {
+    "id": "racing-live",
+    "name": "Racing Live",
+    "description": "Mã nguồn mở game đua xe tương tác TikTok Live: mỗi lượt thả tim, quà tặng hoặc comment giúp xe của đội mình tăng tốc về đích.",
+    "descriptionEn": "Open-source interactive TikTok Live racing game: every like, gift or comment boosts your team's car toward the finish line.",
+    "descriptionZh": "开源 TikTok 直播互动赛车游戏：每次点赞、礼物或评论都会为所属车队的赛车加速冲线。",
+    "url": "https://drive.google.com/file/d/11lkHb-MVOCcWPzO-mBzKK_FJ4l1jJEc2/view?usp=sharing",
+    "type": "opensource",
+    "tags": [
+      "open-source",
+      "tiktok-live",
+      "racing",
+      "game"
+    ],
+    "icon": "flag",
+    "language": "JavaScript",
+    "license": "Open Source",
+    "featured": true
+  },
+  {
+    "id": "dj-bar",
+    "name": "DJ Bar",
+    "description": "Mã nguồn mở app DJ Bar: quầy bar âm nhạc ảo với hiệu ứng ánh sáng, visualizer và hàng chờ bài hát do người xem yêu cầu qua bình luận.",
+    "descriptionEn": "Open-source DJ Bar app: a virtual music bar with lighting effects, audio visualizer and a song queue requested by viewers via chat.",
+    "descriptionZh": "开源 DJ Bar 应用：虚拟音乐酒吧，含灯光特效、音频可视化，观众可通过弹幕点歌排队。",
+    "url": "https://drive.google.com/file/d/1dJBN-AP248eeYh9TMqb4ujzz1op48TyB/view?usp=sharing",
+    "type": "opensource",
+    "tags": [
+      "open-source",
+      "dj",
+      "music",
+      "livestream"
+    ],
+    "icon": "music",
+    "language": "JavaScript",
+    "license": "Open Source",
+    "featured": false
+  }
+]

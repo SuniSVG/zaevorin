@@ -1,0 +1,26 @@
+import type { MetadataRoute } from 'next';
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: 'ZAEVORIN – Tập đoàn Công nghệ & Hệ sinh thái Số',
+    short_name: 'ZAEVORIN',
+    description:
+      'ZAEVORIN phát triển và vận hành hệ sinh thái công cụ web Sonnestra, kiểm thử lưu lượng TrafficGenX và dự án mã nguồn mở AI-LIVE.',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#fafafa',
+    theme_color: '#0a0a0a',
+    icons: [
+      {
+        src: '/icon',
+        sizes: '32x32',
+        type: 'image/png',
+      },
+      {
+        src: '/apple-icon',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
+  };
+}
