@@ -157,5 +157,22 @@
     "language": "JavaScript",
     "license": "Open Source",
     "featured": false
+  },
+  {
+    "id": "localsub-studio",
+    "name": "LocalSub Studio",
+    "description": "Công cụ web tạo và dịch phụ đề video ngay trên trình duyệt: nhận dạng giọng nói Whisper, dịch đa ngôn ngữ, xuất file SRT và render MP4. Video không được tải lên máy chủ.",
+    "descriptionEn": "Browser-based video subtitle tool: Whisper speech recognition, multilingual translation, SRT export and MP4 rendering. Your video is never uploaded to a server.",
+    "descriptionZh": "网页视频字幕工具：基于 Whisper 的语音识别、多语言翻译、导出 SRT 字幕并渲染 MP4。视频不会上传至服务器。",
+    "url": "https://reuppuer.netlify.app",
+    "type": "web",
+    "tags": [
+      "subtitle",
+      "video",
+      "translation",
+      "whisper"
+    ],
+    "icon": "file-text",
+    "featured": false
   }
 ]

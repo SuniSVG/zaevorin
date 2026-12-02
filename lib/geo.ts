@@ -1,7 +1,7 @@
 import { cookies, headers } from 'next/headers';
 import type { Locale } from './i18n';
 
-export const LOCALE_COOKIE_NAME = 'zaevorin-locale';
+export const LOCALE_COOKIE_NAME = 'ravishton-locale';
 export const SUPPORTED_LOCALES: readonly Locale[] = ['vi', 'en', 'zh'] as const;
 
 const CHINESE_COUNTRIES = new Set(['CN', 'TW', 'HK', 'MO']);
@@ -164,7 +164,7 @@ export interface GeoLocaleResult {
 
 export async function detectRequestLocale(): Promise<GeoLocaleResult> {
   const hdrs = await headers();
-  const routeLocale = hdrs.get('x-zaevorin-locale');
+  const routeLocale = hdrs.get('x-ravishton-locale');
   if (isSupportedLocale(routeLocale)) {
     return { locale: routeLocale, country: null, source: 'route' };
   }

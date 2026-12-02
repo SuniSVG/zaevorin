@@ -4,10 +4,17 @@ import { notFound } from 'next/navigation';
 import { getAllTools } from '@/lib/tools';
 import { isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/geo';
 import { TOOL_CONTENT, getToolContentBySlug } from '@/lib/tool-content';
-import { getSiteUrl } from '@/lib/seo';
+import { getSiteUrl, SEO_BY_LOCALE } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 
 interface Props { params: Promise<{ locale: string; slug: string }> }
+
+// Web tools are not open source, so they get their own labels and no license field.
+const WEB_L: Record<Locale, { oss: string; get: string }> = {
+  vi: { oss: 'Công cụ web · Miễn phí', get: 'Mở công cụ miễn phí' },
+  en: { oss: 'Web tool · Free', get: 'Open the free tool' },
+  zh: { oss: '网页工具 · 免费', get: '免费使用此工具' },
+};
 
 const L: Record<Locale, Record<string, string>> = {
   vi: { home: 'Trang chủ', features: 'Tính năng nổi bật', how: 'Cách sử dụng', use: 'Ứng dụng thực tế', faq: 'Câu hỏi thường gặp', get: 'Tải mã nguồn miễn phí', related: 'Dự án mã nguồn mở khác', oss: 'Mã nguồn mở · Miễn phí' },
@@ -38,7 +45,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ['x-default', `/vi/tools/${slug}`],
       ]),
     },
-    openGraph: { type: 'article', url: path, title: c.seoTitle, description: c.seoDescription, siteName: 'ZAEVORIN' },
+    openGraph: {
+      type: 'article',
+      url: path,
+      title: c.seoTitle,
+      description: c.seoDescription,
+      siteName: 'Ravishton',
+      locale: SEO_BY_LOCALE[locale].ogLocale,
+      alternateLocale: SUPPORTED_LOCALES.filter((l) => l !== locale).map((l) => SEO_BY_LOCALE[l].ogLocale),
+    },
     twitter: { card: 'summary_large_image', title: c.seoTitle, description: c.seoDescription },
   };
 }
@@ -51,7 +66,8 @@ export default async function ToolPage({ params }: Props) {
   if (!tool) notFound();
 
   const c = entry.content[locale];
-  const t = L[locale];
+  const isWeb = tool.type === 'web';
+  const t = isWeb ? { ...L[locale], ...WEB_L[locale] } : L[locale];
   const site = getSiteUrl();
   const url = `${site}/${locale}/tools/${slug}`;
   const related = getAllTools().filter((x) => x.type === 'opensource' && x.id !== tool.id);
@@ -77,7 +93,7 @@ export default async function ToolPage({ params }: Props) {
         inLanguage: locale,
         keywords: c.keywords.join(', '),
         isAccessibleForFree: true,
-        license: 'https://opensource.org/licenses',
+        ...(tool.type !== 'web' ? { license: 'https://opensource.org/licenses' } : {}),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         publisher: { '@id': `${site}/#organization` },
       },

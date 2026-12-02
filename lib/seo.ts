@@ -26,12 +26,12 @@ export interface LocalizedSeoConfig {
 
 export const SEO_BY_LOCALE: Record<Locale, LocalizedSeoConfig> = {
   vi: {
-    title: 'ZAEVORIN – Tập đoàn Công nghệ & Hệ sinh thái Số',
+    title: 'Ravishton – Tập đoàn Công nghệ & Hệ sinh thái Số',
     description:
-      'ZAEVORIN phát triển Sonnestra, TrafficGenX và kho mã nguồn mở TikTok Live: app đấu trường live, vẽ user comment, đi chùa online, đua xe tương tác, DJ bar, chatbot AI-LIVE.',
+      'Ravishton phát triển Sonnestra, TrafficGenX và kho mã nguồn mở TikTok Live: app đấu trường live, vẽ user comment, đi chùa online, đua xe tương tác, DJ bar, chatbot AI-LIVE.',
     ogLocale: 'vi_VN',
     keywords: [
-      'ZAEVORIN',
+      'Ravishton',
       'Sonnestra',
       'TrafficGenX',
       'AI-LIVE',
@@ -49,12 +49,12 @@ export const SEO_BY_LOCALE: Record<Locale, LocalizedSeoConfig> = {
     ],
   },
   en: {
-    title: 'ZAEVORIN – Technology Holding & Digital Product Studio',
+    title: 'Ravishton – Technology Holding & Digital Product Studio',
     description:
-      'ZAEVORIN builds Sonnestra, TrafficGenX and open-source TikTok Live apps: arena battles, comment drawing, online temple visit, interactive racing, DJ bar and the AI-LIVE chatbot.',
+      'Ravishton builds Sonnestra, TrafficGenX and open-source TikTok Live apps: arena battles, comment drawing, online temple visit, interactive racing, DJ bar and the AI-LIVE chatbot.',
     ogLocale: 'en_US',
     keywords: [
-      'ZAEVORIN',
+      'Ravishton',
       'Sonnestra',
       'TrafficGenX',
       'AI-LIVE',
@@ -73,12 +73,12 @@ export const SEO_BY_LOCALE: Record<Locale, LocalizedSeoConfig> = {
     ],
   },
   zh: {
-    title: 'ZAEVORIN – 数字产品母公司与开源技术生态',
+    title: 'Ravishton – 数字产品母公司与开源技术生态',
     description:
-      'ZAEVORIN 研发 Sonnestra、TrafficGenX 及开源 TikTok 直播应用：竞技场、评论绘画、线上拜庙、互动赛车、DJ Bar 与 AI-LIVE 聊天机器人。',
+      'Ravishton 研发 Sonnestra、TrafficGenX 及开源 TikTok 直播应用：竞技场、评论绘画、线上拜庙、互动赛车、DJ Bar 与 AI-LIVE 聊天机器人。',
     ogLocale: 'zh_CN',
     keywords: [
-      'ZAEVORIN',
+      'Ravishton',
       'Sonnestra',
       'TrafficGenX',
       'AI-LIVE',
@@ -103,7 +103,8 @@ export function buildLocalizedMetadata(locale: Locale, canonicalPath: string): M
     .map((l) => SEO_BY_LOCALE[l].ogLocale);
 
   return {
-    title: seo.title,
+    // absolute: skip the layout's "%s | Ravishton" template so the brand is not repeated
+    title: { absolute: seo.title },
     description: seo.description,
     keywords: seo.keywords,
     alternates: {
@@ -118,7 +119,7 @@ export function buildLocalizedMetadata(locale: Locale, canonicalPath: string): M
     openGraph: {
       type: 'website',
       url: canonicalPath,
-      siteName: 'ZAEVORIN',
+      siteName: 'Ravishton',
       title: seo.title,
       description: seo.description,
       locale: seo.ogLocale,
@@ -149,16 +150,22 @@ export function buildStructuredData(locale: Locale, tools: ToolItem[], pagePath:
       {
         '@type': 'Organization',
         '@id': `${siteUrl}/#organization`,
-        name: 'ZAEVORIN',
+        name: 'Ravishton',
         url: siteUrl,
         description: seo.description,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/apple-icon`,
+          width: 180,
+          height: 180,
+        },
         sameAs: ['https://sonnestra.io.vn', 'https://trafficgenx.netlify.app', 'https://github.com/SuniSVG/AI-LIVE'],
       },
       {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
         url: siteUrl,
-        name: 'ZAEVORIN',
+        name: 'Ravishton',
         publisher: { '@id': `${siteUrl}/#organization` },
         description: seo.description,
         inLanguage: ['vi', 'en', 'zh'],

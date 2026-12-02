@@ -26,8 +26,8 @@ interface LandingPageClientProps {
 }
 
 const THEME_KEY = 'sonnestra-theme';
-const LOCALE_COOKIE = 'zaevorin-locale';
-const PREF_EVENT = 'zaevorin-pref-change';
+const LOCALE_COOKIE = 'ravishton-locale';
+const PREF_EVENT = 'ravishton-pref-change';
 const FESTIVE_KEY = 'sonnestra-festive';
 
 function subscribeToPrefs(callback: () => void) {

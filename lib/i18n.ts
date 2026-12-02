@@ -120,31 +120,31 @@ export interface Dictionary {
 
 export const dictionaries: Record<Locale, Dictionary> = {
   vi: {
-    brand: 'ZAEVORIN',
+    brand: 'Ravishton',
     nav: {
       pillars: 'Lĩnh vực',
       tools: 'Sản phẩm',
       github: 'Mã nguồn mở',
-      company: 'Về ZAEVORIN',
+      company: 'Về Ravishton',
     },
     theme: {
       toDark: 'Chế độ tối',
       toLight: 'Chế độ sáng',
     },
     hero: {
-      kicker: 'ZAEVORIN · Công ty mẹ phát triển Hệ sinh thái Công cụ Số',
+      kicker: 'Ravishton · Công ty mẹ phát triển Hệ sinh thái Công cụ Số',
       title: 'Xây dựng hạ tầng công cụ web và phần mềm tự vận hành.',
       subtitle:
-        'ZAEVORIN trực tiếp nghiên cứu, phát triển và vận hành các sản phẩm chuyên biệt gồm nền tảng Sonnestra, hệ thống kiểm thử TrafficGenX và dự án mã nguồn mở AI-LIVE.',
+        'Ravishton trực tiếp nghiên cứu, phát triển và vận hành các sản phẩm chuyên biệt gồm nền tảng Sonnestra, hệ thống kiểm thử TrafficGenX và dự án mã nguồn mở AI-LIVE.',
       primaryCta: 'Khám phá sản phẩm',
-      secondaryCta: 'Về ZAEVORIN',
+      secondaryCta: 'Về Ravishton',
       statsWeb: 'Sản phẩm trực tuyến',
       statsGithub: 'Dự án mã nguồn mở',
       statsPillars: 'Trụ cột vận hành',
       statsMarkets: 'Ngôn ngữ vận hành',
       featuredLabel: 'Danh mục chủ lực',
-      portfolioTag: 'ZAEVORIN Portfolio',
-      spotlightFooter: 'Hệ sinh thái trực thuộc ZAEVORIN',
+      portfolioTag: 'Ravishton Portfolio',
+      spotlightFooter: 'Hệ sinh thái trực thuộc Ravishton',
       viewDirectory: 'Xem toàn bộ',
     },
     search: {
@@ -153,7 +153,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       scopeGithub: 'Mã nguồn mở',
     },
     pillars: {
-      sectionTitle: 'Các trụ cột vận hành của ZAEVORIN',
+      sectionTitle: 'Các trụ cột vận hành của Ravishton',
       sectionSubtitle:
         'Mỗi đơn vị sản phẩm trực thuộc giải quyết một bài toán kỹ thuật cụ thể với kiến trúc gọn nhẹ và hiệu năng cao.',
       visitVenture: 'Truy cập đơn vị',
@@ -204,7 +204,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     tools: {
       sectionTitle: 'Sản phẩm trực tuyến trực thuộc',
       sectionSubtitle:
-        'Các nền tảng web do ZAEVORIN phát triển và duy trì, sẵn sàng truy cập tức thì trên trình duyệt.',
+        'Các nền tảng web do Ravishton phát triển và duy trì, sẵn sàng truy cập tức thì trên trình duyệt.',
       searchPlaceholder: 'Tìm sản phẩm hoặc dự án mã nguồn mở theo tên, mô tả...',
       shortcutHint: 'Nhấn /',
       allTags: 'Tất cả',
@@ -222,7 +222,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     github: {
       sectionTitle: 'Phòng thí nghiệm Mã nguồn mở',
       sectionSubtitle:
-        'Các dự án phần mềm mở do ZAEVORIN bảo trợ và chia sẻ trên GitHub với số liệu cập nhật trực tiếp.',
+        'Các dự án phần mềm mở do Ravishton bảo trợ và chia sẻ trên GitHub với số liệu cập nhật trực tiếp.',
       viewSource: 'Xem mã nguồn',
       starsLabel: 'stars',
       forksLabel: 'forks',
@@ -234,13 +234,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       showingCount: (count, total) => `Hiển thị ${count} / ${total} dự án`,
     },
     company: {
-      sectionTitle: 'Về công ty mẹ ZAEVORIN',
+      sectionTitle: 'Về công ty mẹ Ravishton',
       sectionLead:
         'Mô hình tổ chức đa sản phẩm tinh gọn: tập trung vào giá trị thực dụng, tốc độ triển khai và tính minh bạch mã nguồn.',
       overviewParagraph:
-        'Thay vì dàn trải nguồn lực, ZAEVORIN tổ chức từng sản phẩm thành một đơn vị độc lập có tên miền và định vị riêng biệt — từ hệ thống tiện ích Sonnestra, công cụ kiểm thử tải TrafficGenX đến các dự án cộng đồng như AI-LIVE.',
-      imageCaption: 'ZAEVORIN · Kiến trúc vận hành đa sản phẩm & Nghiên cứu phần mềm',
-      imageAlt: 'Trụ sở kiến trúc tối giản hiện đại của ZAEVORIN vào lúc hoàng hôn',
+        'Thay vì dàn trải nguồn lực, Ravishton tổ chức từng sản phẩm thành một đơn vị độc lập có tên miền và định vị riêng biệt — từ hệ thống tiện ích Sonnestra, công cụ kiểm thử tải TrafficGenX đến các dự án cộng đồng như AI-LIVE.',
+      imageCaption: 'Ravishton · Kiến trúc vận hành đa sản phẩm & Nghiên cứu phần mềm',
+      imageAlt: 'Trụ sở kiến trúc tối giản hiện đại của Ravishton vào lúc hoàng hôn',
       principlesTitle: 'Nguyên tắc vận hành cốt lõi',
       principles: [
         {
@@ -261,7 +261,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       factsTitle: 'Hồ sơ vận hành',
       facts: [
-        { label: 'Thương hiệu mẹ', value: 'ZAEVORIN' },
+        { label: 'Thương hiệu mẹ', value: 'Ravishton' },
         { label: 'Mô hình hoạt động', value: 'Product Studio & Tech Holding' },
         { label: 'Đơn vị trực thuộc', value: 'Sonnestra · TrafficGenX · AI-LIVE' },
         { label: 'Ngôn ngữ hỗ trợ', value: 'Tiếng Việt · English · 中文' },
@@ -269,7 +269,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     modal: {
       close: 'Đóng hộp thoại',
-      categoryWeb: 'Sản phẩm trực thuộc ZAEVORIN',
+      categoryWeb: 'Sản phẩm trực thuộc Ravishton',
       categoryGithub: 'Dự án Mã nguồn mở GitHub',
       domainLabel: 'Địa chỉ truy cập',
       tagsLabel: 'Thẻ phân loại',
@@ -282,12 +282,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       tagline: 'Công ty mẹ phát triển và vận hành hệ sinh thái công cụ web thực dụng và phần mềm mã nguồn mở.',
       ecosystemHeading: 'Hệ sinh thái',
       navigationHeading: 'Điều hướng',
-      copyright: '© 2026 ZAEVORIN. Bảo lưu mọi quyền.',
+      copyright: '© 2026 Ravishton. Bảo lưu mọi quyền.',
       holdingNote: 'Parent Holding · Web Platforms & Open Source',
     },
   },
   en: {
-    brand: 'ZAEVORIN',
+    brand: 'Ravishton',
     nav: {
       pillars: 'Divisions',
       tools: 'Products',
@@ -299,19 +299,19 @@ export const dictionaries: Record<Locale, Dictionary> = {
       toLight: 'Light mode',
     },
     hero: {
-      kicker: 'ZAEVORIN · Parent Company & Digital Product Holding',
+      kicker: 'Ravishton · Parent Company & Digital Product Holding',
       title: 'Building practical web platforms and autonomous software.',
       subtitle:
-        'ZAEVORIN develops and operates focused digital ventures—spanning the Sonnestra web workspace, TrafficGenX load testing, and the open-source AI-LIVE project.',
+        'Ravishton develops and operates focused digital ventures—spanning the Sonnestra web workspace, TrafficGenX load testing, and the open-source AI-LIVE project.',
       primaryCta: 'Explore ecosystem',
-      secondaryCta: 'About ZAEVORIN',
+      secondaryCta: 'About Ravishton',
       statsWeb: 'Web platforms',
       statsGithub: 'Open-source repos',
       statsPillars: 'Operating pillars',
       statsMarkets: 'Supported locales',
       featuredLabel: 'Flagship portfolio',
-      portfolioTag: 'ZAEVORIN Portfolio',
-      spotlightFooter: 'Operated under ZAEVORIN',
+      portfolioTag: 'Ravishton Portfolio',
+      spotlightFooter: 'Operated under Ravishton',
       viewDirectory: 'View all',
     },
     search: {
@@ -320,7 +320,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       scopeGithub: 'Open Source',
     },
     pillars: {
-      sectionTitle: 'ZAEVORIN Operating Pillars',
+      sectionTitle: 'Ravishton Operating Pillars',
       sectionSubtitle:
         'Each product unit addresses a concrete engineering workflow with lean architecture and predictable performance.',
       visitVenture: 'Visit venture',
@@ -371,7 +371,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     tools: {
       sectionTitle: 'Hosted Products',
       sectionSubtitle:
-        'Web applications built and maintained by ZAEVORIN, ready to run directly in any modern browser.',
+        'Web applications built and maintained by Ravishton, ready to run directly in any modern browser.',
       searchPlaceholder: 'Search products or open-source projects by name or description...',
       shortcutHint: 'Press /',
       allTags: 'All',
@@ -389,7 +389,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     github: {
       sectionTitle: 'Open-Source Lab',
       sectionSubtitle:
-        'Open repositories sponsored and maintained under the ZAEVORIN ecosystem with live GitHub metrics.',
+        'Open repositories sponsored and maintained under the Ravishton ecosystem with live GitHub metrics.',
       viewSource: 'View source',
       starsLabel: 'stars',
       forksLabel: 'forks',
@@ -401,13 +401,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       showingCount: (count, total) => `Showing ${count} of ${total} repositories`,
     },
     company: {
-      sectionTitle: 'About Parent Company ZAEVORIN',
+      sectionTitle: 'About Parent Company Ravishton',
       sectionLead:
         'A lean multi-product holding focused on practical utility, rapid deployment, and transparent open-source engineering.',
       overviewParagraph:
-        'Rather than building bloated monoliths, ZAEVORIN structures each product as an independent venture with its own identity and domain—uniting Sonnestra utilities, TrafficGenX load testing, and community initiatives like AI-LIVE.',
-      imageCaption: 'ZAEVORIN · Multi-Product Architecture & Software Engineering',
-      imageAlt: 'Minimalist modern architectural headquarters of ZAEVORIN at dusk',
+        'Rather than building bloated monoliths, Ravishton structures each product as an independent venture with its own identity and domain—uniting Sonnestra utilities, TrafficGenX load testing, and community initiatives like AI-LIVE.',
+      imageCaption: 'Ravishton · Multi-Product Architecture & Software Engineering',
+      imageAlt: 'Minimalist modern architectural headquarters of Ravishton at dusk',
       principlesTitle: 'Operating Principles',
       principles: [
         {
@@ -428,7 +428,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       factsTitle: 'Corporate Profile',
       facts: [
-        { label: 'Parent Entity', value: 'ZAEVORIN' },
+        { label: 'Parent Entity', value: 'Ravishton' },
         { label: 'Operating Model', value: 'Product Studio & Tech Holding' },
         { label: 'Active Ventures', value: 'Sonnestra · TrafficGenX · AI-LIVE' },
         { label: 'Supported Markets', value: 'Tiếng Việt · English · 中文' },
@@ -436,7 +436,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     modal: {
       close: 'Close dialog',
-      categoryWeb: 'ZAEVORIN Hosted Product',
+      categoryWeb: 'Ravishton Hosted Product',
       categoryGithub: 'Open-Source GitHub Repository',
       domainLabel: 'Endpoint URL',
       tagsLabel: 'Tags',
@@ -449,12 +449,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       tagline: 'Parent holding building and operating practical web platforms and open-source software.',
       ecosystemHeading: 'Ecosystem',
       navigationHeading: 'Navigation',
-      copyright: '© 2026 ZAEVORIN. All rights reserved.',
+      copyright: '© 2026 Ravishton. All rights reserved.',
       holdingNote: 'Parent Holding · Web Platforms & Open Source',
     },
   },
   zh: {
-    brand: 'ZAEVORIN',
+    brand: 'Ravishton',
     nav: {
       pillars: '业务板块',
       tools: '旗下产品',
@@ -466,19 +466,19 @@ export const dictionaries: Record<Locale, Dictionary> = {
       toLight: '浅色模式',
     },
     hero: {
-      kicker: 'ZAEVORIN · 数字产品母公司与技术生态',
+      kicker: 'Ravishton · 数字产品母公司与技术生态',
       title: '构建务实高效的网页基础设施与自主开源软件。',
       subtitle:
-        'ZAEVORIN 专注研发并运营独立数字产品矩阵，涵盖 Sonnestra 在线工作台、TrafficGenX 流量压测系统以及 AI-LIVE 开源直播机器人。',
+        'Ravishton 专注研发并运营独立数字产品矩阵，涵盖 Sonnestra 在线工作台、TrafficGenX 流量压测系统以及 AI-LIVE 开源直播机器人。',
       primaryCta: '探索产品生态',
-      secondaryCta: '了解 ZAEVORIN',
+      secondaryCta: '了解 Ravishton',
       statsWeb: '在线产品',
       statsGithub: '开源项目',
       statsPillars: '核心板块',
       statsMarkets: '支持语言',
       featuredLabel: '核心产品矩阵',
-      portfolioTag: 'ZAEVORIN Portfolio',
-      spotlightFooter: '由 ZAEVORIN 母公司统一运营',
+      portfolioTag: 'Ravishton Portfolio',
+      spotlightFooter: '由 Ravishton 母公司统一运营',
       viewDirectory: '查看全部',
     },
     search: {
@@ -487,7 +487,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       scopeGithub: '开源项目',
     },
     pillars: {
-      sectionTitle: 'ZAEVORIN 核心业务板块',
+      sectionTitle: 'Ravishton 核心业务板块',
       sectionSubtitle:
         '旗下每个产品单元均聚焦明确的技术场景，坚持轻量架构与稳定性能。',
       visitVenture: '访问产品',
@@ -538,7 +538,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     tools: {
       sectionTitle: '旗下在线产品',
       sectionSubtitle:
-        '由 ZAEVORIN 研发与维护的网页应用，打开现代浏览器即可直接运行。',
+        '由 Ravishton 研发与维护的网页应用，打开现代浏览器即可直接运行。',
       searchPlaceholder: '按名称或描述搜索旗下产品或开源项目...',
       shortcutHint: '按 / 键',
       allTags: '全部',
@@ -556,7 +556,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     github: {
       sectionTitle: 'GitHub 开源实验室',
       sectionSubtitle:
-        'ZAEVORIN 生态体系发起与维护的开源项目，实时同步 GitHub 仓库指标。',
+        'Ravishton 生态体系发起与维护的开源项目，实时同步 GitHub 仓库指标。',
       viewSource: '查看源码',
       starsLabel: 'stars',
       forksLabel: 'forks',
@@ -568,13 +568,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       showingCount: (count, total) => `显示 ${count} / ${total} 个仓库`,
     },
     company: {
-      sectionTitle: '关于母公司 ZAEVORIN',
+      sectionTitle: '关于母公司 Ravishton',
       sectionLead:
         '精简高效的多产品控股架构：专注实用工具价值、敏捷交付与透明开源工程。',
       overviewParagraph:
-        'ZAEVORIN 摒弃臃肿庞大的单体平台模式，将旗下产品打造为各自独立、定位清晰的技术单元——汇聚 Sonnestra 工具平台、TrafficGenX 压力测试与 AI-LIVE 开源项目。',
-      imageCaption: 'ZAEVORIN · 多产品架构与软件工程研发中心',
-      imageAlt: '黄昏时分极简现代风格的 ZAEVORIN 建筑外观',
+        'Ravishton 摒弃臃肿庞大的单体平台模式，将旗下产品打造为各自独立、定位清晰的技术单元——汇聚 Sonnestra 工具平台、TrafficGenX 压力测试与 AI-LIVE 开源项目。',
+      imageCaption: 'Ravishton · 多产品架构与软件工程研发中心',
+      imageAlt: '黄昏时分极简现代风格的 Ravishton 建筑外观',
       principlesTitle: '核心运营准则',
       principles: [
         {
@@ -595,7 +595,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       factsTitle: '企业概览',
       facts: [
-        { label: '母公司品牌', value: 'ZAEVORIN' },
+        { label: '母公司品牌', value: 'Ravishton' },
         { label: '运营模式', value: 'Product Studio & Tech Holding' },
         { label: '核心矩阵', value: 'Sonnestra · TrafficGenX · AI-LIVE' },
         { label: '支持语言', value: 'Tiếng Việt · English · 中文' },
@@ -603,7 +603,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     modal: {
       close: '关闭弹窗',
-      categoryWeb: 'ZAEVORIN 旗下网页产品',
+      categoryWeb: 'Ravishton 旗下网页产品',
       categoryGithub: 'GitHub 开源仓库',
       domainLabel: '访问地址',
       tagsLabel: '分类标签',
@@ -616,7 +616,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       tagline: '研发并运营务实高效的网页工具生态与开源软件的母公司。',
       ecosystemHeading: '产品矩阵',
       navigationHeading: '页面导航',
-      copyright: '© 2026 ZAEVORIN. 保留所有权利。',
+      copyright: '© 2026 Ravishton. 保留所有权利。',
       holdingNote: 'Parent Holding · Web Platforms & Open Source',
     },
   },

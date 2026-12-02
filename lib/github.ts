@@ -31,7 +31,7 @@ export async function enrichGithubRepo(repo: ToolItem): Promise<ToolItem> {
     const res = await fetch(`https://api.github.com/repos/${slug}`, {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'ZAEVORIN-Ecosystem',
+        'User-Agent': 'Ravishton-Ecosystem',
       },
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(1800),

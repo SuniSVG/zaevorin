@@ -1,4 +1,4 @@
-# ZAEVORIN – Tập đoàn Công nghệ & Hệ sinh thái Số
+# Ravishton – Tập đoàn Công nghệ & Hệ sinh thái Số
 
 > [Tiếng Việt](#tiếng-việt) · [English](#english) · [中文](#中文)
 
@@ -6,11 +6,11 @@
 
 ## Tiếng Việt
 
-Trang giới thiệu hệ sinh thái sản phẩm của **ZAEVORIN**, công ty mẹ phát triển và vận hành toàn bộ các sản phẩm dưới đây.
+Trang giới thiệu hệ sinh thái sản phẩm của **Ravishton**, công ty mẹ phát triển và vận hành toàn bộ các sản phẩm dưới đây.
 
 ### Cấu trúc hệ sinh thái
 
-**ZAEVORIN** (công ty mẹ)
+**Ravishton** (công ty mẹ)
 - **Công cụ web**
   - *Sonnestra* – nền tảng công cụ web tổng hợp và không gian làm việc số.
   - *TrafficGenX* – công cụ mô phỏng lưu lượng và kiểm thử khả năng chịu tải cho ứng dụng web.
@@ -45,11 +45,11 @@ Dự án được deploy trên Netlify (cấu hình trong `netlify.toml`). Mỗi
 
 ## English
 
-The introduction site for the product ecosystem of **ZAEVORIN**, the parent company that develops and operates all products listed below.
+The introduction site for the product ecosystem of **Ravishton**, the parent company that develops and operates all products listed below.
 
 ### Ecosystem structure
 
-**ZAEVORIN** (parent company)
+**Ravishton** (parent company)
 - **Web tools**
   - *Sonnestra* – a unified web utility platform and digital workspace.
   - *TrafficGenX* – a traffic simulation and load-testing tool for evaluating web application resilience.
@@ -84,11 +84,11 @@ The project is deployed on Netlify (configured in `netlify.toml`). Netlify rebui
 
 ## 中文
 
-**ZAEVORIN** 的产品生态介绍网站。ZAEVORIN 是母公司，负责研发和运营下列所有产品。
+**Ravishton** 的产品生态介绍网站。Ravishton 是母公司，负责研发和运营下列所有产品。
 
 ### 生态结构
 
-**ZAEVORIN**（母公司）
+**Ravishton**（母公司）
 - **网页工具**
   - *Sonnestra* – 综合网页工具平台与数字工作空间。
   - *TrafficGenX* – 流量模拟与压力测试工具，用于评估网页应用的承载能力。

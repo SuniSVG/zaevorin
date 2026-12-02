@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       vi: `${siteUrl}/vi`,
       en: `${siteUrl}/en`,
       zh: `${siteUrl}/zh`,
+      'x-default': `${siteUrl}/`,
     },
   };
 
@@ -22,7 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       alternates: {
         languages: Object.fromEntries(
-          (['vi', 'en', 'zh'] as const).map((x) => [x, `${siteUrl}/${x}/tools/${t.slug}`]),
+          [
+            ...(['vi', 'en', 'zh'] as const).map((x) => [x, `${siteUrl}/${x}/tools/${t.slug}`]),
+            ['x-default', `${siteUrl}/vi/tools/${t.slug}`],
+          ],
         ),
       },
     })),

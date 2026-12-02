@@ -5,11 +5,11 @@ export function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
 
   if (pathname === '/vi' || pathname.startsWith('/vi/')) {
-    requestHeaders.set('x-zaevorin-locale', 'vi');
+    requestHeaders.set('x-ravishton-locale', 'vi');
   } else if (pathname === '/en' || pathname.startsWith('/en/')) {
-    requestHeaders.set('x-zaevorin-locale', 'en');
+    requestHeaders.set('x-ravishton-locale', 'en');
   } else if (pathname === '/zh' || pathname.startsWith('/zh/')) {
-    requestHeaders.set('x-zaevorin-locale', 'zh');
+    requestHeaders.set('x-ravishton-locale', 'zh');
   }
 
   return NextResponse.next({

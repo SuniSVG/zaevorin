@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'ZAEVORIN – Tập đoàn Công nghệ & Hệ sinh thái Số';
+export const alt = 'Ravishton – Tập đoàn Công nghệ & Hệ sinh thái Số';
 export const size = {
   width: 1200,
   height: 630,
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
             color: '#a3a3a3',
           }}
         >
-          <span>ZAEVORIN</span>
+          <span>Ravishton</span>
           <span style={{ color: '#3b82f6', fontWeight: 600 }}>Parent Company & Ecosystem</span>
         </div>
 
@@ -46,7 +46,7 @@ export default function OpenGraphImage() {
               color: '#ffffff',
             }}
           >
-            ZAEVORIN
+            Ravishton
           </div>
           <div
             style={{

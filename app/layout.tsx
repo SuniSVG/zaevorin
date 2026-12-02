@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...buildLocalizedMetadata('vi', '/'),
   title: {
-    default: 'ZAEVORIN – Tập đoàn Công nghệ & Hệ sinh thái Số',
-    template: '%s | ZAEVORIN',
+    default: 'Ravishton – Tập đoàn Công nghệ & Hệ sinh thái Số',
+    template: '%s | Ravishton',
   },
-  applicationName: 'ZAEVORIN',
-  authors: [{ name: 'ZAEVORIN', url: SITE_URL }],
-  creator: 'ZAEVORIN',
-  publisher: 'ZAEVORIN',
+  applicationName: 'Ravishton',
+  authors: [{ name: 'Ravishton', url: SITE_URL }],
+  creator: 'Ravishton',
+  publisher: 'Ravishton',
   robots: {
     index: true,
     follow: true,
@@ -40,6 +40,11 @@ export const metadata: Metadata = {
     },
   },
   category: 'technology',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: { telephone: false, email: false, address: false },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

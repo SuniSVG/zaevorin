@@ -268,6 +268,59 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
     },
   },
+  'localsub-studio': {
+    slug: 'dich-phu-de-video', category: 'MultimediaApplication',
+    content: {
+      vi: {
+        seoTitle: 'LocalSub Studio – Tạo và dịch phụ đề video ngay trên trình duyệt',
+        seoDescription: 'Tạo và dịch phụ đề video miễn phí trên trình duyệt với Whisper và NLLB-200, xuất file SRT. Video không tải lên máy chủ, hỗ trợ render MP4 có phụ đề.',
+        headline: 'LocalSub Studio – tạo và dịch phụ đề video trong trình duyệt',
+        intro: 'LocalSub Studio là công cụ web tạo phụ đề tự động cho video và file âm thanh, sau đó dịch sang ngôn ngữ khác và xuất file SRT. Việc tách âm thanh, nhận dạng giọng nói bằng Whisper và dịch đều chạy trong trình duyệt của bạn, nên video không bị tải lên máy chủ.',
+        features: ['Nhận dạng giọng nói Whisper đa ngôn ngữ, chọn model từ Tiny đến Large V3 Turbo','Dịch phụ đề hai tầng: NLLB-200 cho bản nháp nhanh và WebLLM (Qwen3, Gemma) để hiệu đính ngữ cảnh','Chỉnh sửa từng câu, xem song ngữ và xuất file SRT hoặc VTT','Lồng tiếng bằng giọng đọc VieNeu-TTS và render MP4 có phụ đề ghép cứng bằng FFmpeg.wasm','Tự phát hiện WebGPU và RAM để gợi ý cấu hình phù hợp với máy'],
+        howItWorks: ['Chọn file video (MP4, WebM, MOV, MKV) hoặc âm thanh (MP3, WAV, M4A) từ máy tính','Chọn ngôn ngữ nguồn, model Whisper và bật dịch nếu cần','Nhấn “Bắt đầu tạo phụ đề” và chờ quá trình tải model, nhận dạng và dịch','Chỉnh sửa nội dung, sau đó xuất file SRT/VTT hoặc render video MP4'],
+        useCases: ['Dịch video nước ngoài sang tiếng Việt để làm phụ đề cho nội dung của chính bạn hoặc nội dung bạn được phép sử dụng','Tạo phụ đề song ngữ cho video học ngoại ngữ hoặc bài giảng','Làm phụ đề cho tài liệu nội bộ mà không cần gửi lên dịch vụ đám mây'],
+        faqs: [
+          { q: 'LocalSub Studio có tải video của tôi lên máy chủ không?', a: 'Không. Tách âm thanh, nhận dạng giọng nói, dịch và render video đều chạy trong trình duyệt bằng WebAssembly và Web Worker. Video chỉ nằm trên máy của bạn.' },
+          { q: 'Cần chuẩn bị gì trước khi dùng?', a: 'Một trình duyệt hiện đại như Chrome, Edge, Firefox hoặc Safari. Lần đầu sử dụng, trình duyệt cần tải model nhận dạng và thư viện FFmpeg; các lần sau được lưu cache để dùng nhanh hơn.' },
+          { q: 'Có dịch được những ngôn ngữ nào?', a: 'Whisper nhận dạng nhiều ngôn ngữ nguồn, còn NLLB-200 dịch giữa hàng trăm ngôn ngữ, kể cả các ngôn ngữ ít phổ biến như tiếng Lào, Khmer và Swahili.' },
+          { q: 'Máy không có WebGPU có dùng được không?', a: 'Được. Ứng dụng tự phát hiện phần cứng và chuyển sang chế độ WASM (CPU) với model nhỏ hơn như Whisper Tiny hoặc Base. Tốc độ sẽ chậm hơn so với máy có WebGPU.' },
+        ],
+        keywords: ['tạo phụ đề video','dịch phụ đề video','phụ đề tự động','xuất file srt','localsub studio','whisper trình duyệt'],
+      },
+      en: {
+        seoTitle: 'LocalSub Studio – Create and Translate Video Subtitles in Your Browser',
+        seoDescription: 'Create and translate video subtitles for free in your browser with Whisper and NLLB-200, then export SRT. Videos are never uploaded to a server; MP4 rendering with burned-in subtitles included.',
+        headline: 'LocalSub Studio – create and translate video subtitles in your browser',
+        intro: 'LocalSub Studio is a web tool that automatically generates subtitles for videos and audio files, translates them into another language and exports SRT files. Audio extraction, Whisper speech recognition and translation all run inside your browser, so your video is never uploaded to a server.',
+        features: ['Multilingual Whisper speech recognition, with models from Tiny to Large V3 Turbo','Two-tier translation: NLLB-200 for fast drafts and WebLLM (Qwen3, Gemma) for context-aware refinement','Edit each line, view bilingual subtitles and export SRT or VTT','Voice-over with VieNeu-TTS and MP4 rendering with burned-in subtitles via FFmpeg.wasm','Detects WebGPU and RAM to suggest a configuration that fits your device'],
+        howItWorks: ['Choose a video (MP4, WebM, MOV, MKV) or audio file (MP3, WAV, M4A) from your computer','Select the source language, a Whisper model, and turn on translation if needed','Click “Start creating subtitles” and wait for the model download, recognition and translation','Edit the text, then export SRT/VTT or render an MP4 video'],
+        useCases: ['Translate foreign videos into Vietnamese for your own content or content you are licensed to use','Create bilingual subtitles for language-learning videos or lectures','Subtitle internal material without sending it to a cloud service'],
+        faqs: [
+          { q: 'Does LocalSub Studio upload my video to a server?', a: 'No. Audio extraction, speech recognition, translation and video rendering all run in your browser using WebAssembly and Web Workers. The video stays on your device.' },
+          { q: 'What do I need before using it?', a: 'A modern browser such as Chrome, Edge, Firefox or Safari. On first use the browser downloads the recognition model and the FFmpeg library; later visits use the cache and load faster.' },
+          { q: 'Which languages are supported?', a: 'Whisper recognizes many source languages, and NLLB-200 translates between hundreds of languages, including less common ones such as Lao, Khmer and Swahili.' },
+          { q: 'Can I use it on a computer without WebGPU?', a: 'Yes. The app detects your hardware and switches to WASM (CPU) mode with smaller models such as Whisper Tiny or Base. Processing will be slower than on a WebGPU device.' },
+        ],
+        keywords: ['video subtitle generator','translate video subtitles','auto subtitles online','export srt','localsub studio','whisper in browser'],
+      },
+      zh: {
+        seoTitle: 'LocalSub Studio – 在浏览器中生成并翻译视频字幕',
+        seoDescription: '在浏览器中免费生成并翻译视频字幕，基于 Whisper 与 NLLB-200，可导出 SRT。视频不会上传至服务器，并支持渲染带硬字幕的 MP4。',
+        headline: 'LocalSub Studio – 在浏览器中生成并翻译视频字幕',
+        intro: 'LocalSub Studio 是一款网页工具，可为视频和音频文件自动生成字幕，再翻译成其他语言并导出 SRT 文件。音频提取、Whisper 语音识别和翻译都在您的浏览器中完成，因此视频不会上传至服务器。',
+        features: ['支持多语言的 Whisper 语音识别，模型可选 Tiny 至 Large V3 Turbo','两层翻译：NLLB-200 快速生成草稿，WebLLM（Qwen3、Gemma）进行语境校对','逐句编辑、查看双语字幕，并导出 SRT 或 VTT','使用 VieNeu-TTS 配音，并通过 FFmpeg.wasm 渲染带硬字幕的 MP4','自动检测 WebGPU 与内存，推荐适合设备的配置'],
+        howItWorks: ['从电脑中选择视频（MP4、WebM、MOV、MKV）或音频（MP3、WAV、M4A）文件','选择源语言、Whisper 模型，并按需开启翻译','点击“开始生成字幕”，等待模型下载、识别和翻译完成','编辑内容后导出 SRT/VTT，或渲染 MP4 视频'],
+        useCases: ['将外语视频翻译成中文或越南语，用于您自己的内容或您已获授权使用的内容','为语言学习视频或课程制作双语字幕','为内部资料添加字幕，无需发送至云端服务'],
+        faqs: [
+          { q: 'LocalSub Studio 会把我的视频上传到服务器吗？', a: '不会。音频提取、语音识别、翻译和视频渲染都通过 WebAssembly 与 Web Worker 在您的浏览器中运行，视频只保存在您的设备上。' },
+          { q: '使用前需要准备什么？', a: '现代浏览器即可，例如 Chrome、Edge、Firefox 或 Safari。首次使用时，浏览器需要下载识别模型和 FFmpeg 库，之后会使用缓存，加载更快。' },
+          { q: '支持哪些语言？', a: 'Whisper 可识别多种源语言，NLLB-200 可在数百种语言之间翻译，包括老挝语、高棉语、斯瓦希里语等较少见的语言。' },
+          { q: '没有 WebGPU 的电脑能用吗？', a: '可以。应用会自动检测硬件，切换到 WASM（CPU）模式，并使用 Whisper Tiny 或 Base 等较小模型。处理速度会比支持 WebGPU 的设备慢。' },
+        ],
+        keywords: ['视频字幕生成','字幕翻译工具','浏览器语音识别字幕','导出 SRT','localsub studio','网页字幕工具'],
+      },
+    },
+  },
 };
 
 export function getToolContent(id: string): ToolContent | undefined { return TOOL_CONTENT[id]; }
