@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 
@@ -12,6 +12,8 @@ interface HeaderProps {
 
 export default function Header({ dict, isDark, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState('');
 
   const navItems = [
     { href: '#pillars', label: dict.nav.pillars },
@@ -20,8 +22,31 @@ export default function Header({ dict, isDark, onToggleTheme }: HeaderProps) {
     { href: '#company', label: dict.nav.company },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const els = ['pillars', 'tools', 'github', 'company']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50/90 dark:bg-neutral-950/90 backdrop-blur-md">
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-300 ${scrolled ? 'border-neutral-200 dark:border-neutral-800 bg-neutral-50/95 dark:bg-neutral-950/95 shadow-sm' : 'border-transparent bg-neutral-50/70 dark:bg-neutral-950/70'}`}>
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
@@ -40,7 +65,8 @@ export default function Header({ dict, isDark, onToggleTheme }: HeaderProps) {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 hover:text-neutral-900 dark:hover:text-neutral-100 hover:underline underline-offset-4 decoration-neutral-400 dark:decoration-neutral-600 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm"
+              aria-current={activeId === item.href.slice(1) ? 'true' : undefined}
+              className={`relative whitespace-nowrap shrink-0 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:rounded-full after:bg-blue-600 dark:after:bg-blue-400 after:transition-all after:duration-300 ${activeId === item.href.slice(1) ? 'text-neutral-900 dark:text-neutral-100 after:w-full' : 'after:w-0'}`}
             >
               {item.label}
             </a>

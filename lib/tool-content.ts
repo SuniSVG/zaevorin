@@ -230,6 +230,44 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
     },
   },
+  'zuniqo': {
+    slug: 'zuniqo', category: 'SecurityUtility',
+    content: {
+      vi: {
+        seoTitle: 'Zuniqo – Kiểm tra & xóa metadata AI ở mức byte cho ảnh và video',
+        seoDescription: 'Zuniqo kiểm tra và xóa metadata do AI tạo ra (EXIF, XMP, C2PA, AIGC JSON) ở mức byte cho ảnh và video. Xử lý ngay trên trình duyệt, không nén lại pixel.',
+        headline: 'Zuniqo – kiểm tra và xóa metadata AI ở mức byte',
+        intro: 'Zuniqo là công cụ web nhận diện dấu vết metadata do các công cụ AI để lại trong file ảnh và video, rồi cắt bỏ các khối metadata đó trực tiếp ở mức byte. Vì không giải mã và không nén lại luồng hình ảnh, chất lượng gốc được giữ nguyên. Toàn bộ xử lý chạy cục bộ trong Web Worker của trình duyệt.',
+        features: ['Nhận diện dấu vết từ nhiều công cụ tạo video và ảnh AI qua magic byte','Cắt bỏ EXIF, XMP, C2PA và AIGC JSON ở mức cấu trúc file','Hai phương pháp xử lý: cắt theo chunk (khuyến nghị) hoặc vẽ lại bằng Canvas','Tùy chọn giữ ICC color profile và thêm lại EXIF/XMP máy ảnh chuẩn','Xử lý cục bộ, file không rời khỏi trình duyệt'],
+        howItWorks: ['Chọn ảnh (JPEG, PNG, WebP, GIF, HEIC/AVIF) hoặc video (MP4, MOV, WebM, MKV)','Công cụ quét và liệt kê các khối metadata AI tìm thấy','Chọn phương pháp xử lý và tùy chọn giữ ICC profile','Tải file đã làm sạch và kiểm tra lại bằng ExifTool, c2patool hoặc FFprobe'],
+        useCases: ['Kiểm tra xem một file có chứa metadata AI hay không trước khi đăng tải','Làm sạch metadata để bảo vệ quyền riêng tư khi chia sẻ tài nguyên','Tạo file kiểm thử có chứa dấu vết AI để phát triển và kiểm tra công cụ khác'],
+        faqs: [...c('vi'), { q: 'Zuniqo có xóa watermark trong pixel như SynthID không?', a: 'Không. Zuniqo chỉ xử lý metadata nằm trong cấu trúc file. Watermark nhúng vào điểm ảnh hoặc âm thanh, và các phương pháp nhận diện dựa trên đặc tính tín hiệu, không nằm trong phạm vi công cụ.' }],
+        keywords: ['xóa metadata ai','kiểm tra metadata ai','xóa c2pa','xóa exif ảnh ai','zuniqo','công cụ xóa metadata video ai'],
+      },
+      en: {
+        seoTitle: 'Zuniqo – Check & Remove AI Metadata at the Byte Level',
+        seoDescription: 'Zuniqo checks and removes AI-generated metadata (EXIF, XMP, C2PA, AIGC JSON) at the byte level for images and videos. Runs in your browser without re-encoding pixels.',
+        headline: 'Zuniqo – check and remove AI metadata at the byte level',
+        intro: 'Zuniqo is a web tool that finds metadata traces left by AI generators in image and video files, then cuts those blocks out directly at the byte level. Because it does not decode or re-encode the image or video stream, the original quality is preserved. All processing runs locally in a browser Web Worker.',
+        features: ['Detects traces from many AI image and video generators using magic-byte recognition','Removes EXIF, XMP, C2PA and AIGC JSON by cutting the file structure','Two methods: byte-level chunk cutting (recommended) or Canvas redrawing','Optional ICC color profile retention and re-adding standard camera EXIF/XMP','Local processing: files never leave your browser'],
+        howItWorks: ['Choose an image (JPEG, PNG, WebP, GIF, HEIC/AVIF) or video (MP4, MOV, WebM, MKV)','The tool scans and lists the AI metadata blocks it finds','Pick a processing method and whether to keep the ICC profile','Download the cleaned file and verify it with ExifTool, c2patool or FFprobe'],
+        useCases: ['Check whether a file carries AI metadata before publishing it','Clean metadata to protect privacy when sharing media','Create test files containing AI traces for developing and testing other tools'],
+        faqs: [...c('en'), { q: 'Does Zuniqo remove pixel watermarks such as SynthID?', a: 'No. Zuniqo only handles metadata inside the file container. Watermarks embedded in pixels or audio, and detection methods based on signal characteristics, are outside its scope.' }],
+        keywords: ['remove ai metadata','check ai metadata','remove c2pa','strip exif ai image','zuniqo','ai video metadata remover'],
+      },
+      zh: {
+        seoTitle: 'Zuniqo – 字节级检测与清除图片、视频中的 AI 元数据',
+        seoDescription: 'Zuniqo 在字节级别检测并清除图片与视频中由 AI 生成的元数据（EXIF、XMP、C2PA、AIGC JSON），在浏览器中运行，不重新编码像素。',
+        headline: 'Zuniqo – 字节级检测与清除 AI 元数据',
+        intro: 'Zuniqo 是一款网页工具，可识别图片和视频文件中由 AI 生成工具留下的元数据痕迹，并直接在字节级别切除这些数据块。由于不解码、也不重新压缩图像或视频流，原始画质得以保留。所有处理均在浏览器的 Web Worker 中本地完成。',
+        features: ['通过魔术字节识别多种 AI 图像与视频生成工具的痕迹','通过切分文件结构清除 EXIF、XMP、C2PA 和 AIGC JSON','两种方式：字节级分块切除（推荐）或 Canvas 重绘','可选保留 ICC 色彩配置文件，并可重新添加标准相机 EXIF/XMP','本地处理，文件不会离开浏览器'],
+        howItWorks: ['选择图片（JPEG、PNG、WebP、GIF、HEIC/AVIF）或视频（MP4、MOV、WebM、MKV）','工具扫描并列出找到的 AI 元数据块','选择处理方式，并决定是否保留 ICC 配置文件','下载处理后的文件，并用 ExifTool、c2patool 或 FFprobe 复核'],
+        useCases: ['在发布文件前检查其中是否含有 AI 元数据','分享素材时清除元数据以保护隐私','生成含 AI 痕迹的测试文件，用于开发和测试其他工具'],
+        faqs: [...c('zh'), { q: 'Zuniqo 能清除 SynthID 之类的像素水印吗？', a: '不能。Zuniqo 只处理文件容器中的元数据。嵌入在像素或音频中的水印，以及基于信号特征的检测方法，不在其处理范围内。' }],
+        keywords: ['清除 ai 元数据','检测 ai 元数据','清除 c2pa','去除图片 exif','zuniqo','视频 ai 元数据工具'],
+      },
+    },
+  },
 };
 
 export function getToolContent(id: string): ToolContent | undefined { return TOOL_CONTENT[id]; }

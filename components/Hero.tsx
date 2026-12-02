@@ -10,6 +10,7 @@ import CountUp from './fx/CountUp';
 import StringLights from './fx/StringLights';
 import SnowFall from './fx/SnowFall';
 import ChristmasDecor, { SnowLedge } from './fx/ChristmasDecor';
+import Magnetic from './fx/Magnetic';
 
 interface HeroProps {
   dict: Dictionary;
@@ -123,6 +124,7 @@ export default function Hero({
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Magnetic>
               <a
                 href="#tools"
                 data-cursor={dict.hero.primaryCta}
@@ -131,6 +133,7 @@ export default function Hero({
                 <span>{dict.hero.primaryCta}</span>
                 <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
               </a>
+              </Magnetic>
 
               <a
                 href="#company"

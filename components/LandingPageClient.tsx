@@ -16,6 +16,7 @@ import Marquee from './fx/Marquee';
 import Reveal from './fx/Reveal';
 import ScrollProgress from './fx/ScrollProgress';
 import CustomCursor from './fx/CustomCursor';
+import BackToTop from './fx/BackToTop';
 
 interface LandingPageClientProps {
   initialLocale: Locale;
@@ -289,6 +290,7 @@ export default function LandingPageClient({
         </Reveal>
       </main>
       <Footer dict={dict} locale={locale} onChangeLocale={handleChangeLocale} />
+      <BackToTop locale={locale} />
       <ToolDetailModal
         item={selectedItem}
         dict={dict}

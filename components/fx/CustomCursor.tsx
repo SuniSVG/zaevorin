@@ -63,8 +63,15 @@ export default function CustomCursor() {
       chip.style.opacity = text ? '1' : '0';
     };
 
-    const onDown = () => {
+    const onDown = (e: PointerEvent) => {
       pressed = true;
+      if (e.pointerType !== 'mouse') return;
+      const ripple = document.createElement('span');
+      ripple.className = 'fx-ripple';
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 650);
     };
     const onUp = () => {
       pressed = false;
