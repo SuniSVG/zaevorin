@@ -6,6 +6,7 @@ import type { ToolItem } from '@/lib/tools';
 import { getUniqueTags } from '@/lib/tools';
 import ToolCard from './ToolCard';
 import GithubCard from './GithubCard';
+import SpotlightCard from './fx/SpotlightCard';
 
 export type DivisionScope = 'all' | 'web' | 'github';
 
@@ -119,14 +120,15 @@ export default function ToolsShowcase({
           {filteredByTagTools.length > 0 ? (
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredByTagTools.map((tool) => (
-                <ToolCard
-                  key={tool.id}
-                  tool={tool}
-                  dict={dict}
-                  locale={locale}
-                  onSelectTag={handleTagToggle}
-                  onOpenDetail={onOpenDetail}
-                />
+                <SpotlightCard key={tool.id}>
+                  <ToolCard
+                    tool={tool}
+                    dict={dict}
+                    locale={locale}
+                    onSelectTag={handleTagToggle}
+                    onOpenDetail={onOpenDetail}
+                  />
+                </SpotlightCard>
               ))}
             </div>
           ) : (
@@ -174,13 +176,14 @@ export default function ToolsShowcase({
             {githubRepos.length > 0 ? (
               <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {githubRepos.map((repo) => (
-                  <GithubCard
-                    key={repo.id}
-                    repo={repo}
-                    dict={dict}
-                    locale={locale}
-                    onOpenDetail={onOpenDetail}
-                  />
+                  <SpotlightCard key={repo.id}>
+                    <GithubCard
+                      repo={repo}
+                      dict={dict}
+                      locale={locale}
+                      onOpenDetail={onOpenDetail}
+                    />
+                  </SpotlightCard>
                 ))}
               </div>
             ) : (

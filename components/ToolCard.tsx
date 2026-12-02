@@ -74,7 +74,7 @@ export default function ToolCard({
   };
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors duration-150">
+    <article className="flex h-full flex-col justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors duration-150">
       <div>
         {/* Top row: Icon + clean unboxed metadata (Zero-Pill discipline) */}
         <div className="flex items-center justify-between gap-4">
@@ -131,9 +131,10 @@ export default function ToolCard({
       </div>
 
       {/* Bottom Action Row */}
-      <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+      <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <a
           href={tool.url}
+          data-cursor={dict.tools.openTool}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm"

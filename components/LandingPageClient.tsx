@@ -12,6 +12,10 @@ import ToolsShowcase, { type DivisionScope } from './ToolsShowcase';
 import CompanyOverview from './CompanyOverview';
 import ToolDetailModal from './ToolDetailModal';
 import Footer from './Footer';
+import Marquee from './fx/Marquee';
+import Reveal from './fx/Reveal';
+import ScrollProgress from './fx/ScrollProgress';
+import CustomCursor from './fx/CustomCursor';
 
 interface LandingPageClientProps {
   initialLocale: Locale;
@@ -23,6 +27,7 @@ interface LandingPageClientProps {
 const THEME_KEY = 'sonnestra-theme';
 const LOCALE_COOKIE = 'zaevorin-locale';
 const PREF_EVENT = 'zaevorin-pref-change';
+const FESTIVE_KEY = 'sonnestra-festive';
 
 function subscribeToPrefs(callback: () => void) {
   window.addEventListener('storage', callback);
@@ -74,6 +79,30 @@ export default function LandingPageClient({
   const [scope, setScope] = useState<DivisionScope>('all');
   const [selectedItem, setSelectedItem] = useState<ToolItem | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const [festive, setFestive] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(FESTIVE_KEY) === 'off') setFestive(false);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const handleToggleFestive = () => {
+    const next = !festive;
+    setFestive(next);
+    try {
+      localStorage.setItem(FESTIVE_KEY, next ? 'on' : 'off');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const marqueeItems = useMemo(
+    () => [...webTools, ...githubRepos].map((item) => item.name),
+    [webTools, githubRepos],
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -138,6 +167,8 @@ export default function LandingPageClient({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollProgress />
+      <CustomCursor />
       <Header dict={dict} isDark={isDark} onToggleTheme={handleToggleTheme} />
       <main className="flex-1">
         <Hero
@@ -147,7 +178,11 @@ export default function LandingPageClient({
           webCount={webTools.length}
           githubCount={githubRepos.length}
           featuredTools={featuredTools}
+          festive={festive}
+          onToggleFestive={handleToggleFestive}
         />
+
+        <Marquee items={marqueeItems} />
 
         {/* Executive Command Search & Division Scope Bar */}
         <section
@@ -230,8 +265,11 @@ export default function LandingPageClient({
           </div>
         </section>
 
-        <OperatingPillars dict={dict} />
+        <Reveal>
+          <OperatingPillars dict={dict} />
+        </Reveal>
 
+        <Reveal>
         <ToolsShowcase
           allWebTools={webTools}
           webTools={filteredWebTools}
@@ -244,8 +282,11 @@ export default function LandingPageClient({
           dict={dict}
           locale={locale}
         />
+        </Reveal>
 
-        <CompanyOverview dict={dict} />
+        <Reveal>
+          <CompanyOverview dict={dict} />
+        </Reveal>
       </main>
       <Footer dict={dict} locale={locale} onChangeLocale={handleChangeLocale} />
       <ToolDetailModal

@@ -32,3 +32,74 @@
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   }
 }
+
+/* ---------- Visual effects ---------- */
+
+:root {
+  --fx-spot: rgba(37, 99, 235, 0.1);
+}
+.dark {
+  --fx-spot: rgba(96, 165, 250, 0.16);
+}
+
+/* Spotlight that follows the pointer inside a card */
+.fx-spot {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--fx-spot),
+    transparent 60%
+  );
+}
+
+/* Custom cursor: hide the native pointer only while the custom one is mounted */
+.fx-cursor,
+.fx-cursor * {
+  cursor: none !important;
+}
+.fx-cursor input,
+.fx-cursor textarea,
+.fx-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+@keyframes fx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.fx-marquee {
+  animation: fx-marquee 38s linear infinite;
+}
+
+@keyframes fx-aurora {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+  66% { transform: translate3d(-30px, 20px, 0) scale(0.95); }
+}
+.fx-aurora {
+  animation: fx-aurora 18s ease-in-out infinite;
+}
+
+@keyframes fx-bulb {
+  0%, 100% { opacity: 0.55; box-shadow: 0 0 4px 1px currentColor; }
+  50% { opacity: 1; box-shadow: 0 0 12px 4px currentColor; }
+}
+.fx-bulb {
+  animation: fx-bulb 2.4s ease-in-out infinite;
+}
+
+@keyframes fx-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.fx-twinkle {
+  animation: fx-twinkle 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee,
+  .fx-aurora,
+  .fx-bulb,
+  .fx-twinkle {
+    animation: none !important;
+  }
+}

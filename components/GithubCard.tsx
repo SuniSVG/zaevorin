@@ -110,7 +110,7 @@ export default function GithubCard({ repo, dict, locale, onOpenDetail }: GithubC
       </div>
 
       {/* Action Link + Clone & Details */}
-      <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+      <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <a
           href={repo.url}
           target="_blank"

@@ -30,6 +30,23 @@
     "featured": true
   },
   {
+    "id": "zuniqo",
+    "name": "Zuniqo",
+    "description": "Công cụ web kiểm tra và xóa metadata do AI tạo ra ở mức byte cho ảnh và video. Xử lý ngay trên trình duyệt, chỉ tác động lên metadata trong cấu trúc file, không nén lại pixel.",
+    "descriptionEn": "Web tool that checks and removes AI-generated metadata at the byte level from images and videos. Runs in your browser and edits only the container metadata, without re-encoding pixels.",
+    "descriptionZh": "网页工具：在字节级别检测并清除图片与视频中由 AI 生成的元数据，全部在浏览器本地处理，仅修改文件容器中的元数据，不重新编码像素。",
+    "url": "https://zuniqo.netlify.app",
+    "type": "web",
+    "tags": [
+      "metadata",
+      "privacy",
+      "image",
+      "video"
+    ],
+    "icon": "shield",
+    "featured": false
+  },
+  {
     "id": "ai-live",
     "name": "AI-LIVE",
     "description": "Mã nguồn mở hỗ trợ chatbot livestream tự động đọc bình luận, tự trả lời và cấu hình tương tác kiểu VTuber.",

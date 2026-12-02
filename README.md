@@ -14,6 +14,7 @@ Trang giới thiệu hệ sinh thái sản phẩm của **ZAEVORIN**, công ty m
 - **Công cụ web**
   - *Sonnestra* – nền tảng công cụ web tổng hợp và không gian làm việc số.
   - *TrafficGenX* – công cụ mô phỏng lưu lượng và kiểm thử khả năng chịu tải cho ứng dụng web.
+  - *Zuniqo* – kiểm tra và xóa metadata do AI tạo ra ở mức byte cho ảnh và video, xử lý ngay trên trình duyệt.
 - **Mã nguồn mở TikTok Live**
   - *AI-LIVE* – chatbot livestream tự động đọc bình luận, tự trả lời, cấu hình kiểu VTuber.
   - *Arena Live* – đấu trường live tương tác: người xem chọn đội và đấu trực tiếp.
@@ -52,6 +53,7 @@ The introduction site for the product ecosystem of **ZAEVORIN**, the parent comp
 - **Web tools**
   - *Sonnestra* – a unified web utility platform and digital workspace.
   - *TrafficGenX* – a traffic simulation and load-testing tool for evaluating web application resilience.
+  - *Zuniqo* – checks and removes AI-generated metadata at the byte level for images and videos, running in the browser.
 - **Open-source TikTok Live apps**
   - *AI-LIVE* – a livestream AI chatbot that reads chat, auto-replies, and supports VTuber-style configuration.
   - *Arena Live* – an interactive live arena where viewers pick teams and battle on stream.
@@ -90,6 +92,7 @@ The project is deployed on Netlify (configured in `netlify.toml`). Netlify rebui
 - **网页工具**
   - *Sonnestra* – 综合网页工具平台与数字工作空间。
   - *TrafficGenX* – 流量模拟与压力测试工具，用于评估网页应用的承载能力。
+  - *Zuniqo* – 在字节级别检测并清除图片与视频中的 AI 生成元数据，在浏览器本地运行。
 - **TikTok 直播开源应用**
   - *AI-LIVE* – 直播 AI 聊天机器人，可自动朗读弹幕、自动回复，并支持 VTuber 风格配置。
   - *Arena Live* – 互动直播竞技场，观众选择队伍并在直播画面中对战。
