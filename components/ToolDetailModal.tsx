@@ -14,7 +14,14 @@ import {
 } from 'lucide-react';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import type { ToolItem } from '@/lib/tools';
-import { extractHostname } from '@/lib/tools';
+import {
+  extractHostname,
+  getDetailedDescription,
+  openHref,
+  splitParagraphs,
+} from '@/lib/tools';
+import { ACCOUNT_COPY } from '@/lib/account-i18n';
+import ToolGallery from './ToolGallery';
 
 interface ToolDetailModalProps {
   item: ToolItem | null;
@@ -35,7 +42,8 @@ export default function ToolDetailModal({
   useEffect(() => {
     if (!item) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      // Khi lightbox ảnh đang mở, Esc chỉ đóng lightbox (xem ToolGallery).
+      if (e.key === 'Escape' && !document.body.dataset.lightboxOpen) {
         onClose();
       }
     };
@@ -52,6 +60,7 @@ export default function ToolDetailModal({
         ? item.descriptionEn
         : item.description;
 
+  const detailed = getDetailedDescription(item, locale);
   const isGithub = item.type !== 'web';
   const cloneCommand = item.type === 'github' ? `git clone ${item.url}.git` : null;
   const formattedUpdated = item.updatedAt
@@ -63,7 +72,8 @@ export default function ToolDetailModal({
 
   const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(item.url);
+      const link = item.paid ? new URL(openHref(item), window.location.origin).toString() : item.url;
+      await navigator.clipboard.writeText(link);
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 1800);
     } catch {
@@ -92,7 +102,7 @@ export default function ToolDetailModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-xl"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -126,9 +136,36 @@ export default function ToolDetailModal({
           </button>
         </div>
 
+        {item.images && item.images.length > 0 && (
+          <div className="mt-5">
+            <ToolGallery
+              images={item.images}
+              locale={locale}
+              labels={dict.modal.gallery}
+              name={item.name}
+            />
+          </div>
+        )}
+
         <p className="mt-5 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
           {description}
         </p>
+
+        {detailed && (
+          <div className="mt-6 space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+              {dict.modal.detailTitle}
+            </h3>
+            {splitParagraphs(detailed).map((paragraph, i) => (
+              <p
+                key={i}
+                className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
 
         {/* Clean Metadata List */}
         <dl className="mt-6 divide-y divide-neutral-100 dark:divide-neutral-800 border-t border-b border-neutral-200 dark:border-neutral-800 text-xs">
@@ -137,7 +174,7 @@ export default function ToolDetailModal({
               {dict.modal.domainLabel}
             </dt>
             <dd className="font-mono text-neutral-900 dark:text-neutral-100 truncate">
-              {extractHostname(item.url)}
+              {item.paid ? ACCOUNT_COPY[locale].paidBadge : extractHostname(item.url)}
             </dd>
           </div>
 
@@ -258,7 +295,7 @@ export default function ToolDetailModal({
           </button>
 
           <a
-            href={item.url}
+            href={openHref(item)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"

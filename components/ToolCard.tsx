@@ -16,7 +16,9 @@ import {
 } from 'lucide-react';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import type { ToolItem } from '@/lib/tools';
-import { extractHostname } from '@/lib/tools';
+import { extractHostname, openHref } from '@/lib/tools';
+import { ACCOUNT_COPY } from '@/lib/account-i18n';
+import ToolCover from './ToolCover';
 
 interface ToolCardProps {
   tool: ToolItem;
@@ -61,11 +63,14 @@ export default function ToolCard({
       : locale === 'en' && tool.descriptionEn
         ? tool.descriptionEn
         : tool.description;
-  const host = extractHostname(tool.url);
+  const href = openHref(tool);
+  const host = tool.paid ? ACCOUNT_COPY[locale].paidBadge : extractHostname(tool.url);
 
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(tool.url);
+      // Công cụ trả phí: copy đường dẫn tuyệt đối tới route mở khóa.
+      const link = tool.paid ? new URL(href, window.location.origin).toString() : tool.url;
+      await navigator.clipboard.writeText(link);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -76,6 +81,10 @@ export default function ToolCard({
   return (
     <article className="flex h-full flex-col justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors duration-150">
       <div>
+        {tool.images && tool.images.length > 0 && (
+          <ToolCover image={tool.images[0]} locale={locale} fallbackAlt={tool.name} />
+        )}
+
         {/* Top row: Icon + clean unboxed metadata (Zero-Pill discipline) */}
         <div className="flex items-center justify-between gap-4">
           <div className="w-10 h-10 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex items-center justify-center text-neutral-800 dark:text-neutral-200 shrink-0">
@@ -133,7 +142,7 @@ export default function ToolCard({
       {/* Bottom Action Row */}
       <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <a
-          href={tool.url}
+          href={href}
           data-cursor={dict.tools.openTool}
           target="_blank"
           rel="noopener noreferrer"

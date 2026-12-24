@@ -17,6 +17,33 @@ const OSS_SLUGS = [
   { name: 'DJ Bar', slug: 'dj-bar' },
 ];
 
+const LEGAL_LINKS: Record<Locale, { href: string; label: string }[]> = {
+  vi: [
+    { href: '/terms', label: 'Điều khoản sử dụng' },
+    { href: '/privacy', label: 'Chính sách bảo mật' },
+    { href: '/security', label: 'An toàn thông tin' },
+    { href: '/account', label: 'Tài khoản & dữ liệu' },
+  ],
+  en: [
+    { href: '/terms', label: 'Terms of use' },
+    { href: '/privacy', label: 'Privacy policy' },
+    { href: '/security', label: 'Security' },
+    { href: '/account', label: 'Account & data' },
+  ],
+  zh: [
+    { href: '/terms', label: '使用条款' },
+    { href: '/privacy', label: '隐私政策' },
+    { href: '/security', label: '信息安全' },
+    { href: '/account', label: '账户与数据' },
+  ],
+};
+
+const CONSENT_NOTE: Record<Locale, string> = {
+  vi: 'Bằng việc đăng nhập bằng Google, bạn đồng ý với Điều khoản sử dụng và Chính sách bảo mật của Ravishton.',
+  en: 'By signing in with Google, you agree to the Terms of use and Privacy policy of Ravishton (the Vietnamese version is binding).',
+  zh: '使用 Google 登录即表示您同意 Ravishton 的使用条款和隐私政策（以越南语版本为准）。',
+};
+
 const VENTURE_LINKS = [
   { name: 'Sonnestra', url: 'https://sonnestra.io.vn' },
   { name: 'TrafficGenX', url: 'https://trafficgenx.netlify.app' },
@@ -126,9 +153,19 @@ export default function Footer({ dict, locale, onChangeLocale }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <p>{dict.footer.copyright}</p>
-          <p className="font-mono">{dict.footer.holdingNote}</p>
+        <div className="pt-8 flex flex-col gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_LINKS[locale].map((item) => (
+              <a key={item.href} href={item.href} className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <p className="max-w-3xl leading-relaxed">{CONSENT_NOTE[locale]}</p>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p>{dict.footer.copyright}</p>
+            <p className="font-mono">{dict.footer.holdingNote}</p>
+          </div>
         </div>
       </div>
     </footer>

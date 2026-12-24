@@ -1,0 +1,6 @@
+"""Ravishton v6.2 — Core Windows Engine."""
+VERSION = "6.2.0"
+VERSION_SHORT = "6.2"
+REPO_OWNER = "0xdatprofile"
+REPO_NAME = "ravishton"
+REPO_SLUG = f"{REPO_OWNER}/{REPO_NAME}"

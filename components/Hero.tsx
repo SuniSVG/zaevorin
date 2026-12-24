@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUpRight, Globe, Activity, FolderGit2, Snowflake } from 
 import { motion } from 'motion/react';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import type { ToolItem } from '@/lib/tools';
-import { extractHostname } from '@/lib/tools';
+import { extractHostname, openHref } from '@/lib/tools';
+import { ACCOUNT_COPY } from '@/lib/account-i18n';
 import { fxText } from '@/lib/fx-i18n';
 import CountUp from './fx/CountUp';
 import StringLights from './fx/StringLights';
@@ -179,12 +180,12 @@ export default function Hero({
                       : locale === 'en' && tool.descriptionEn
                         ? tool.descriptionEn
                         : tool.description;
-                  const host = extractHostname(tool.url);
+                  const host = tool.paid ? ACCOUNT_COPY[locale].paidBadge : extractHostname(tool.url);
 
                   return (
                     <a
                       key={tool.id}
-                      href={tool.url}
+                      href={openHref(tool)}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor={dict.tools.openTool}

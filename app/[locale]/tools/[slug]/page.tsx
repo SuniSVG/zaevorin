@@ -5,7 +5,10 @@ import { getAllTools } from '@/lib/tools';
 import { isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/geo';
 import { TOOL_CONTENT, getToolContentBySlug } from '@/lib/tool-content';
 import { getSiteUrl, SEO_BY_LOCALE } from '@/lib/seo';
-import type { Locale } from '@/lib/i18n';
+import { dictionaries, type Locale } from '@/lib/i18n';
+import ToolGallery from '@/components/ToolGallery';
+import { getDetailedDescription, openHref, splitParagraphs } from '@/lib/tools';
+import { ACCOUNT_COPY } from '@/lib/account-i18n';
 
 interface Props { params: Promise<{ locale: string; slug: string }> }
 
@@ -17,9 +20,9 @@ const WEB_L: Record<Locale, { oss: string; get: string }> = {
 };
 
 const L: Record<Locale, Record<string, string>> = {
-  vi: { home: 'Trang chủ', features: 'Tính năng nổi bật', how: 'Cách sử dụng', use: 'Ứng dụng thực tế', faq: 'Câu hỏi thường gặp', get: 'Tải mã nguồn miễn phí', related: 'Dự án mã nguồn mở khác', oss: 'Mã nguồn mở · Miễn phí' },
-  en: { home: 'Home', features: 'Key features', how: 'How to use', use: 'Use cases', faq: 'Frequently asked questions', get: 'Download source code free', related: 'More open-source projects', oss: 'Open source · Free' },
-  zh: { home: '首页', features: '核心功能', how: '使用方法', use: '应用场景', faq: '常见问题', get: '免费下载源码', related: '更多开源项目', oss: '开源 · 免费' },
+  vi: { home: 'Trang chủ', detail: 'Mô tả chi tiết', features: 'Tính năng nổi bật', how: 'Cách sử dụng', use: 'Ứng dụng thực tế', faq: 'Câu hỏi thường gặp', get: 'Tải mã nguồn miễn phí', related: 'Dự án mã nguồn mở khác', oss: 'Mã nguồn mở · Miễn phí' },
+  en: { home: 'Home', detail: 'Detailed description', features: 'Key features', how: 'How to use', use: 'Use cases', faq: 'Frequently asked questions', get: 'Download source code free', related: 'More open-source projects', oss: 'Open source · Free' },
+  zh: { home: '首页', detail: '详细介绍', features: '核心功能', how: '使用方法', use: '应用场景', faq: '常见问题', get: '免费下载源码', related: '更多开源项目', oss: '开源 · 免费' },
 };
 
 export function generateStaticParams() {
@@ -70,6 +73,7 @@ export default async function ToolPage({ params }: Props) {
   const t = isWeb ? { ...L[locale], ...WEB_L[locale] } : L[locale];
   const site = getSiteUrl();
   const url = `${site}/${locale}/tools/${slug}`;
+  const detailed = getDetailedDescription(tool, locale);
   const related = getAllTools().filter((x) => x.type === 'opensource' && x.id !== tool.id);
 
   const jsonLd = {
@@ -89,7 +93,7 @@ export default async function ToolPage({ params }: Props) {
         operatingSystem: 'Windows, macOS, Linux',
         description: c.seoDescription,
         url,
-        downloadUrl: tool.url,
+        ...(tool.paid ? {} : { downloadUrl: tool.url }),
         inLanguage: locale,
         keywords: c.keywords.join(', '),
         isAccessibleForFree: true,
@@ -120,10 +124,32 @@ export default async function ToolPage({ params }: Props) {
       <p className="mt-6 text-xs font-medium text-blue-600 dark:text-blue-400">{t.oss}</p>
       <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">{c.headline}</h1>
       <p className="mt-5 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{c.intro}</p>
-      <a href={tool.url} target="_blank" rel="noopener noreferrer"
+      <a href={openHref(tool)} {...(tool.paid ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
         className="mt-6 inline-flex items-center px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
-        {t.get}
+        {tool.paid ? ACCOUNT_COPY[locale].open : t.get}
       </a>
+
+      {tool.images && tool.images.length > 0 && (
+        <section className="mt-10">
+          <ToolGallery
+            images={tool.images}
+            locale={locale}
+            labels={dictionaries[locale].modal.gallery}
+            name={tool.name}
+          />
+        </section>
+      )}
+
+      {detailed && (
+        <section className="mt-12">
+          <h2 className="font-display text-xl font-semibold">{t.detail}</h2>
+          <div className="mt-4 space-y-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {splitParagraphs(detailed).map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 className="font-display text-xl font-semibold">{t.features}</h2>

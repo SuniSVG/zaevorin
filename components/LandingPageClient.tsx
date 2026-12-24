@@ -170,7 +170,7 @@ export default function LandingPageClient({
     <div className="min-h-screen flex flex-col">
       <ScrollProgress />
       <CustomCursor />
-      <Header dict={dict} isDark={isDark} onToggleTheme={handleToggleTheme} />
+      <Header dict={dict} locale={locale} isDark={isDark} onToggleTheme={handleToggleTheme} />
       <main className="flex-1">
         <Hero
           dict={dict}

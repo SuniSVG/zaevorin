@@ -15,6 +15,7 @@ import type { Dictionary, Locale } from '@/lib/i18n';
 import Link from 'next/link';
 import type { ToolItem } from '@/lib/tools';
 import { getToolContent } from '@/lib/tool-content';
+import ToolCover from './ToolCover';
 
 interface GithubCardProps {
   repo: ToolItem;
@@ -50,6 +51,10 @@ export default function GithubCard({ repo, dict, locale, onOpenDetail }: GithubC
   return (
     <article className="flex flex-col justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors duration-150">
       <div>
+        {repo.images && repo.images.length > 0 && (
+          <ToolCover image={repo.images[0]} locale={locale} fallbackAlt={repo.name} />
+        )}
+
         {/* Repo Header Metadata */}
         <div className="flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">

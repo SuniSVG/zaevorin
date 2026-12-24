@@ -108,6 +108,14 @@ export interface Dictionary {
     languageLabel: string;
     licenseLabel: string;
     updatedLabel: string;
+    detailTitle: string;
+    gallery: {
+      label: string;
+      viewLarge: string;
+      close: string;
+      prev: string;
+      next: string;
+    };
   };
   footer: {
     tagline: string;
@@ -277,6 +285,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
       languageLabel: 'Ngôn ngữ chính',
       licenseLabel: 'Giấy phép',
       updatedLabel: 'Cập nhật gần nhất',
+      detailTitle: 'Mô tả chi tiết',
+      gallery: {
+        label: 'Hình ảnh sản phẩm',
+        viewLarge: 'Xem ảnh lớn',
+        close: 'Đóng',
+        prev: 'Ảnh trước',
+        next: 'Ảnh sau',
+      },
     },
     footer: {
       tagline: 'Công ty mẹ phát triển và vận hành hệ sinh thái công cụ web thực dụng và phần mềm mã nguồn mở.',
@@ -444,6 +460,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
       languageLabel: 'Primary language',
       licenseLabel: 'License',
       updatedLabel: 'Last pushed',
+      detailTitle: 'Detailed description',
+      gallery: {
+        label: 'Product images',
+        viewLarge: 'View larger image',
+        close: 'Close',
+        prev: 'Previous image',
+        next: 'Next image',
+      },
     },
     footer: {
       tagline: 'Parent holding building and operating practical web platforms and open-source software.',
@@ -611,6 +635,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
       languageLabel: '主要语言',
       licenseLabel: '开源协议',
       updatedLabel: '最近更新',
+      detailTitle: '详细介绍',
+      gallery: {
+        label: '产品图片',
+        viewLarge: '查看大图',
+        close: '关闭',
+        prev: '上一张',
+        next: '下一张',
+      },
     },
     footer: {
       tagline: '研发并运营务实高效的网页工具生态与开源软件的母公司。',

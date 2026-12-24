@@ -7,6 +7,7 @@ import { getUniqueTags } from '@/lib/tools';
 import ToolCard from './ToolCard';
 import GithubCard from './GithubCard';
 import SpotlightCard from './fx/SpotlightCard';
+import { PAID_SECTION_COPY } from '@/lib/paid-copy';
 
 export type DivisionScope = 'all' | 'web' | 'github';
 
@@ -37,12 +38,22 @@ export default function ToolsShowcase({
 }: ToolsShowcaseProps) {
   const [activeTag, setActiveTag] = useState<string>('all');
 
-  const availableTags = useMemo(() => getUniqueTags(allWebTools), [allWebTools]);
+  // Ứng dụng miễn phí và ứng dụng trả phí được tách thành hai mục riêng.
+  const freeWebTools = useMemo(() => allWebTools.filter((tool) => !tool.paid), [allWebTools]);
+  const freeVisibleTools = useMemo(() => webTools.filter((tool) => !tool.paid), [webTools]);
+  // App trả phí có thể thuộc nhóm web hoặc mã nguồn mở, nên gom từ cả hai.
+  const paidVisibleTools = useMemo(
+    () => [...webTools, ...githubRepos].filter((tool) => tool.paid),
+    [webTools, githubRepos],
+  );
+  const freeRepos = useMemo(() => githubRepos.filter((repo) => !repo.paid), [githubRepos]);
+
+  const availableTags = useMemo(() => getUniqueTags(freeWebTools), [freeWebTools]);
 
   const filteredByTagTools = useMemo(() => {
-    if (activeTag === 'all') return webTools;
-    return webTools.filter((tool) => tool.tags.includes(activeTag));
-  }, [webTools, activeTag]);
+    if (activeTag === 'all') return freeVisibleTools;
+    return freeVisibleTools.filter((tool) => tool.tags.includes(activeTag));
+  }, [freeVisibleTools, activeTag]);
 
   const handleReset = () => {
     setActiveTag('all');
@@ -77,7 +88,7 @@ export default function ToolsShowcase({
             </div>
 
             <p className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400 whitespace-nowrap shrink-0">
-              {dict.tools.showingCount(filteredByTagTools.length, allWebTools.length)}
+              {dict.tools.showingCount(filteredByTagTools.length, freeWebTools.length)}
             </p>
           </div>
 
@@ -151,6 +162,35 @@ export default function ToolsShowcase({
         </section>
       )}
 
+      {/* Mục riêng cho ứng dụng trả phí. Chỉ hiện khi có ứng dụng được đánh dấu paid. */}
+      {(showWebSection || showGithubSection) && paidVisibleTools.length > 0 && (
+        <section
+          id="paid-tools"
+          className="max-w-[1200px] mx-auto px-6 pb-16 lg:pb-20 scroll-mt-16"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-neutral-200 dark:border-neutral-800 pt-16 lg:pt-20">
+            <div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
+                {PAID_SECTION_COPY[locale].title}
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                {PAID_SECTION_COPY[locale].subtitle}
+              </p>
+            </div>
+            <p className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400 whitespace-nowrap shrink-0">
+              {PAID_SECTION_COPY[locale].count(paidVisibleTools.length)}
+            </p>
+          </div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {paidVisibleTools.map((tool) => (
+              <SpotlightCard key={tool.id}>
+                <ToolCard tool={tool} dict={dict} locale={locale} onOpenDetail={onOpenDetail} />
+              </SpotlightCard>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Separated GitHub Open-Source Lab Section */}
       {showGithubSection && (
         <section
@@ -169,13 +209,13 @@ export default function ToolsShowcase({
               </div>
 
               <p className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400 whitespace-nowrap shrink-0">
-                {dict.github.showingCount(githubRepos.length, totalGithubCount)}
+                {dict.github.showingCount(freeRepos.length, totalGithubCount)}
               </p>
             </div>
 
-            {githubRepos.length > 0 ? (
+            {freeRepos.length > 0 ? (
               <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {githubRepos.map((repo) => (
+                {freeRepos.map((repo) => (
                   <SpotlightCard key={repo.id}>
                     <GithubCard
                       repo={repo}

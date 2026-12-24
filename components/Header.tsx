@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun, Menu, X } from 'lucide-react';
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
+import AuthButton from './AuthButton';
 
 interface HeaderProps {
   dict: Dictionary;
+  locale: Locale;
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
-export default function Header({ dict, isDark, onToggleTheme }: HeaderProps) {
+export default function Header({ dict, locale, isDark, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
@@ -75,6 +77,8 @@ export default function Header({ dict, isDark, onToggleTheme }: HeaderProps) {
 
         {/* Zone 3: 1 Primary Action (Theme Switch) + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2 shrink-0">
+          <AuthButton locale={locale} />
+
           <button
             type="button"
             onClick={onToggleTheme}
