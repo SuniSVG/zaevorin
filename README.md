@@ -65,7 +65,7 @@ Tạo project mới, sau đó mở *SQL Editor* và chạy toàn bộ file `supa
 
 - Google Cloud Console: tạo *OAuth client ID* loại Web application. Thêm *Authorized redirect URI*: `https://<project-ref>.supabase.co/auth/v1/callback`.
 - Supabase, *Authentication → Providers*: **tắt Email**, bật **Google** và dán Client ID, Client Secret.
-- Supabase, *Authentication → URL Configuration*: Site URL là `https://zaevorin.com`. Redirect URLs thêm `https://zaevorin.com/auth/callback` và `http://localhost:3000/auth/callback`.
+- Supabase, *Authentication → URL Configuration*: Site URL là `https://ravishton.netlify.app`. Redirect URLs thêm `https://ravishton.netlify.app/auth/callback` và `http://localhost:3000/auth/callback`.
 
 Ngay cả khi quên tắt Email, trigger `handle_new_user` vẫn từ chối mọi tài khoản không đến từ Google.
 
@@ -81,7 +81,7 @@ Ngay cả khi quên tắt Email, trigger `handle_new_user` vẫn từ chối m�
 
 **4. Nạp tiền tự động qua webhook**
 
-Cấu hình nhà cung cấp thanh toán (hoặc dịch vụ đọc biến động số dư ngân hàng) gửi POST tới `https://zaevorin.com/api/webhooks/payment` với header:
+Cấu hình nhà cung cấp thanh toán (hoặc dịch vụ đọc biến động số dư ngân hàng) gửi POST tới `https://ravishton.netlify.app/api/webhooks/payment` với header:
 
 ```
 X-Webhook-Signature: t=<unix-seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<body>")>

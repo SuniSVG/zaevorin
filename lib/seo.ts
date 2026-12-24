@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { Locale } from './i18n';
 import type { ToolItem } from './tools';
 
-const FALLBACK_SITE_URL = 'https://zaevorin.com';
+const FALLBACK_SITE_URL = 'https://ravishton.netlify.app';
 
 export function getSiteUrl(): string {
   const raw = process.env.APP_URL?.trim();
@@ -155,9 +155,9 @@ export function buildStructuredData(locale: Locale, tools: ToolItem[], pagePath:
         description: seo.description,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteUrl}/apple-icon`,
-          width: 180,
-          height: 180,
+          url: `${siteUrl}/icon.png`,
+          width: 512,
+          height: 512,
         },
         sameAs: ['https://sonnestra.io.vn', 'https://trafficgenx.netlify.app', 'https://github.com/SuniSVG/AI-LIVE'],
       },

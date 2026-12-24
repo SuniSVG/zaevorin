@@ -53,8 +53,16 @@ export default function Header({ dict, locale, isDark, onToggleTheme }: HeaderPr
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#"
-          className="font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm"
         >
+          <img
+            src="/brand/ravishton-logo.png"
+            alt=""
+            aria-hidden="true"
+            width={36}
+            height={24}
+            className="h-6 w-auto shrink-0"
+          />
           {dict.brand}
         </a>
 

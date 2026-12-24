@@ -60,8 +60,16 @@ export default function Footer({ dict, locale, onChangeLocale }: FooterProps) {
             <div>
               <a
                 href="#"
-                className="font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100"
+                className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100"
               >
+                <img
+                  src="/brand/ravishton-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={36}
+                  height={24}
+                  className="h-6 w-auto shrink-0"
+                />
                 {dict.brand}
               </a>
               <p className="mt-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-md">
